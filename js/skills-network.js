@@ -1,7 +1,7 @@
 // Rede de competências — gráfico 3D interativo (three.js via CDN, ES modules nativos)
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js";
-import { OrbitControls } from "https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/controls/OrbitControls.js";
-import { CSS2DRenderer, CSS2DObject } from "https://cdn.jsdelivr.net/npm/three@0.161.0/examples/jsm/renderers/CSS2DRenderer.js";
+// Carrega de forma progressiva: a imagem estática (já no HTML) fica visível até
+// o three.js carregar e renderizar com sucesso; se algo falhar (rede, WebGL
+// indisponível etc.), a imagem permanece e nada quebra.
 
 const DATA = {
   clusters: [
@@ -51,150 +51,190 @@ function mulberry32(seed) {
   };
 }
 
-function initSkillsNetwork(container) {
+function hasWebGL() {
+  try {
+    const c = document.createElement("canvas");
+    return !!(window.WebGLRenderingContext &&
+      (c.getContext("webgl2") || c.getContext("webgl") || c.getContext("experimental-webgl")));
+  } catch (e) {
+    return false;
+  }
+}
+
+async function initSkillsNetwork(container) {
   if (!container || container.dataset.mounted) return;
+  if (!hasWebGL()) return; // keep the static fallback image, already in the markup
   container.dataset.mounted = "1";
 
-  const rand = mulberry32(11);
-  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 200);
-
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  container.appendChild(renderer.domElement);
-
-  const labelRenderer = new CSS2DRenderer();
-  labelRenderer.domElement.style.position = "absolute";
-  labelRenderer.domElement.style.top = "0";
-  labelRenderer.domElement.style.left = "0";
-  labelRenderer.domElement.style.pointerEvents = "none";
-  container.appendChild(labelRenderer.domElement);
-
-  function resize() {
-    const w = container.clientWidth, h = container.clientHeight;
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-    renderer.setSize(w, h);
-    labelRenderer.setSize(w, h);
+  let THREE, OrbitControls, CSS2DRenderer, CSS2DObject;
+  try {
+    const base = "https://cdn.jsdelivr.net/npm/three@0.161.0";
+    [THREE, { OrbitControls }, { CSS2DRenderer, CSS2DObject }] = await Promise.all([
+      import(/* webpackIgnore: true */ `${base}/build/three.module.js`),
+      import(/* webpackIgnore: true */ `${base}/examples/jsm/controls/OrbitControls.js`),
+      import(/* webpackIgnore: true */ `${base}/examples/jsm/renderers/CSS2DRenderer.js`),
+    ]);
+  } catch (err) {
+    console.warn("Rede de competências: não foi possível carregar three.js, mantendo a imagem estática.", err);
+    return;
   }
 
-  const ambient = new THREE.AmbientLight(0xffffff, 0.75);
-  const dir = new THREE.DirectionalLight(0xffffff, 0.9);
-  dir.position.set(6, 10, 8);
-  scene.add(ambient, dir);
+  try {
+    const rand = mulberry32(11);
+    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const center = new THREE.Vector3(0, 0, 0);
-  const hubR = 9.0;
-  const n = DATA.clusters.length;
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 200);
 
-  function makeLabel(text, cls) {
-    const div = document.createElement("div");
-    div.className = cls;
-    div.textContent = text;
-    return new CSS2DObject(div);
-  }
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.domElement.style.position = "relative";
+    renderer.domElement.style.zIndex = "1";
 
-  // center node
-  const centerGeo = new THREE.SphereGeometry(0.62, 24, 24);
-  const centerMat = new THREE.MeshStandardMaterial({ color: 0xecefea, roughness: 0.4, metalness: 0.1 });
-  const centerMesh = new THREE.Mesh(centerGeo, centerMat);
-  scene.add(centerMesh);
-  const centerLabel = makeLabel("TIAGO SCATOLINI", "sn-label sn-label--center");
-  centerLabel.position.set(0, 1.25, 0);
-  centerMesh.add(centerLabel);
+    const labelRenderer = new CSS2DRenderer();
+    labelRenderer.domElement.style.position = "absolute";
+    labelRenderer.domElement.style.top = "0";
+    labelRenderer.domElement.style.left = "0";
+    labelRenderer.domElement.style.zIndex = "2";
+    labelRenderer.domElement.style.pointerEvents = "none";
 
-  const lineGroup = new THREE.Group();
-  scene.add(lineGroup);
-
-  DATA.clusters.forEach((cluster, i) => {
-    const theta = (2 * Math.PI * i) / n + 0.35;
-    const hubPos = new THREE.Vector3(hubR * Math.cos(theta), 0, hubR * Math.sin(theta));
-
-    const lineGeo = new THREE.BufferGeometry().setFromPoints([center, hubPos]);
-    const lineMat = new THREE.LineBasicMaterial({ color: cluster.color, transparent: true, opacity: 0.55 });
-    lineGroup.add(new THREE.Line(lineGeo, lineMat));
-
-    const hubGeo = new THREE.SphereGeometry(0.4, 20, 20);
-    const hubMat = new THREE.MeshStandardMaterial({
-      color: cluster.color, roughness: 0.35, metalness: 0.15,
-      emissive: cluster.color, emissiveIntensity: 0.25,
-    });
-    const hubMesh = new THREE.Mesh(hubGeo, hubMat);
-    hubMesh.position.copy(hubPos);
-    scene.add(hubMesh);
-
-    const hubLabel = makeLabel(cluster.name, "sn-label sn-label--hub");
-    hubLabel.element.style.color = `#${cluster.color.toString(16).padStart(6, "0")}`;
-    hubLabel.position.set(0, 0.7, 0);
-    hubMesh.add(hubLabel);
-
-    const direction = hubPos.clone().normalize();
-    const arbitrary = Math.abs(direction.y) < 0.9 ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(1, 0, 0);
-    const perp1 = new THREE.Vector3().crossVectors(direction, arbitrary).normalize();
-    const perp2 = new THREE.Vector3().crossVectors(direction, perp1).normalize();
-
-    cluster.skills.forEach((skill) => {
-      const spread = 2.6 * (0.5 + 0.5 * rand());
-      const angle = rand() * Math.PI * 2;
-      const outward = 2.4 + rand() * 1.5;
-      const pos = hubPos.clone()
-        .add(direction.clone().multiplyScalar(outward))
-        .add(perp1.clone().multiplyScalar(Math.cos(angle) * spread))
-        .add(perp2.clone().multiplyScalar(Math.sin(angle) * spread));
-
-      const leafLineGeo = new THREE.BufferGeometry().setFromPoints([hubPos, pos]);
-      const leafLineMat = new THREE.LineBasicMaterial({ color: cluster.color, transparent: true, opacity: 0.28 });
-      lineGroup.add(new THREE.Line(leafLineGeo, leafLineMat));
-
-      const leafGeo = new THREE.SphereGeometry(0.11, 12, 12);
-      const leafMat = new THREE.MeshStandardMaterial({
-        color: cluster.color, roughness: 0.5, metalness: 0.1,
-        emissive: cluster.color, emissiveIntensity: 0.35,
-      });
-      const leafMesh = new THREE.Mesh(leafGeo, leafMat);
-      leafMesh.position.copy(pos);
-      scene.add(leafMesh);
-
-      const leafLabel = makeLabel(skill, "sn-label sn-label--leaf");
-      leafLabel.position.set(0, 0.2, 0);
-      leafMesh.add(leafLabel);
-    });
-  });
-
-  camera.position.set(0, 7.5, 23);
-
-  const controls = new OrbitControls(camera, labelRenderer.domElement);
-  controls.target.copy(center);
-  controls.enableDamping = true;
-  controls.dampingFactor = 0.08;
-  controls.enablePan = false;
-  controls.minDistance = 10;
-  controls.maxDistance = 34;
-  controls.autoRotate = !prefersReduced;
-  controls.autoRotateSpeed = 0.55;
-  controls.update();
-
-  let stopped = false;
-  const io = new IntersectionObserver((entries) => {
-    stopped = !entries[0].isIntersecting;
-  }, { threshold: 0.05 });
-  io.observe(container);
-
-  function animate() {
-    if (!stopped) {
-      controls.update();
-      renderer.render(scene, camera);
-      labelRenderer.render(scene, camera);
+    function resize() {
+      const w = container.clientWidth, h = container.clientHeight;
+      if (!w || !h) return;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+      labelRenderer.setSize(w, h);
     }
-    requestAnimationFrame(animate);
-  }
 
-  resize();
-  window.addEventListener("resize", resize);
-  if (window.ResizeObserver) new ResizeObserver(resize).observe(container);
-  animate();
+    const ambient = new THREE.AmbientLight(0xffffff, 0.75);
+    const dir = new THREE.DirectionalLight(0xffffff, 0.9);
+    dir.position.set(6, 10, 8);
+    scene.add(ambient, dir);
+
+    const center = new THREE.Vector3(0, 0, 0);
+    const hubR = 9.0;
+    const n = DATA.clusters.length;
+
+    function makeLabel(text, cls) {
+      const div = document.createElement("div");
+      div.className = cls;
+      div.textContent = text;
+      return new CSS2DObject(div);
+    }
+
+    const centerGeo = new THREE.SphereGeometry(0.62, 24, 24);
+    const centerMat = new THREE.MeshStandardMaterial({ color: 0xecefea, roughness: 0.4, metalness: 0.1 });
+    const centerMesh = new THREE.Mesh(centerGeo, centerMat);
+    scene.add(centerMesh);
+    const centerLabel = makeLabel("TIAGO SCATOLINI", "sn-label sn-label--center");
+    centerLabel.position.set(0, 1.25, 0);
+    centerMesh.add(centerLabel);
+
+    const lineGroup = new THREE.Group();
+    scene.add(lineGroup);
+
+    DATA.clusters.forEach((cluster, i) => {
+      const theta = (2 * Math.PI * i) / n + 0.35;
+      const hubPos = new THREE.Vector3(hubR * Math.cos(theta), 0, hubR * Math.sin(theta));
+
+      const lineGeo = new THREE.BufferGeometry().setFromPoints([center, hubPos]);
+      const lineMat = new THREE.LineBasicMaterial({ color: cluster.color, transparent: true, opacity: 0.55 });
+      lineGroup.add(new THREE.Line(lineGeo, lineMat));
+
+      const hubGeo = new THREE.SphereGeometry(0.4, 20, 20);
+      const hubMat = new THREE.MeshStandardMaterial({
+        color: cluster.color, roughness: 0.35, metalness: 0.15,
+        emissive: cluster.color, emissiveIntensity: 0.25,
+      });
+      const hubMesh = new THREE.Mesh(hubGeo, hubMat);
+      hubMesh.position.copy(hubPos);
+      scene.add(hubMesh);
+
+      const hubLabel = makeLabel(cluster.name, "sn-label sn-label--hub");
+      hubLabel.element.style.color = `#${cluster.color.toString(16).padStart(6, "0")}`;
+      hubLabel.position.set(0, 0.7, 0);
+      hubMesh.add(hubLabel);
+
+      const direction = hubPos.clone().normalize();
+      const arbitrary = Math.abs(direction.y) < 0.9 ? new THREE.Vector3(0, 1, 0) : new THREE.Vector3(1, 0, 0);
+      const perp1 = new THREE.Vector3().crossVectors(direction, arbitrary).normalize();
+      const perp2 = new THREE.Vector3().crossVectors(direction, perp1).normalize();
+
+      cluster.skills.forEach((skill) => {
+        const spread = 2.6 * (0.5 + 0.5 * rand());
+        const angle = rand() * Math.PI * 2;
+        const outward = 2.4 + rand() * 1.5;
+        const pos = hubPos.clone()
+          .add(direction.clone().multiplyScalar(outward))
+          .add(perp1.clone().multiplyScalar(Math.cos(angle) * spread))
+          .add(perp2.clone().multiplyScalar(Math.sin(angle) * spread));
+
+        const leafLineGeo = new THREE.BufferGeometry().setFromPoints([hubPos, pos]);
+        const leafLineMat = new THREE.LineBasicMaterial({ color: cluster.color, transparent: true, opacity: 0.28 });
+        lineGroup.add(new THREE.Line(leafLineGeo, leafLineMat));
+
+        const leafGeo = new THREE.SphereGeometry(0.11, 12, 12);
+        const leafMat = new THREE.MeshStandardMaterial({
+          color: cluster.color, roughness: 0.5, metalness: 0.1,
+          emissive: cluster.color, emissiveIntensity: 0.35,
+        });
+        const leafMesh = new THREE.Mesh(leafGeo, leafMat);
+        leafMesh.position.copy(pos);
+        scene.add(leafMesh);
+
+        const leafLabel = makeLabel(skill, "sn-label sn-label--leaf");
+        leafLabel.position.set(0, 0.2, 0);
+        leafMesh.add(leafLabel);
+      });
+    });
+
+    camera.position.set(0, 7.5, 23);
+
+    const controls = new OrbitControls(camera, labelRenderer.domElement);
+    controls.target.copy(center);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.08;
+    controls.enablePan = false;
+    controls.minDistance = 10;
+    controls.maxDistance = 34;
+    controls.autoRotate = !prefersReduced;
+    controls.autoRotateSpeed = 0.55;
+    controls.update();
+
+    let stopped = false;
+    const io = new IntersectionObserver((entries) => {
+      stopped = !entries[0].isIntersecting;
+    }, { threshold: 0.05 });
+    io.observe(container);
+
+    let revealed = false;
+    function reveal() {
+      if (revealed) return;
+      revealed = true;
+      const fallback = document.getElementById("sn-fallback-img");
+      if (fallback) fallback.style.display = "none";
+      container.appendChild(renderer.domElement);
+      container.appendChild(labelRenderer.domElement);
+    }
+
+    function animate() {
+      if (!stopped) {
+        controls.update();
+        renderer.render(scene, camera);
+        labelRenderer.render(scene, camera);
+        reveal();
+      }
+      requestAnimationFrame(animate);
+    }
+
+    resize();
+    window.addEventListener("resize", resize);
+    if (window.ResizeObserver) new ResizeObserver(resize).observe(container);
+    requestAnimationFrame(animate);
+  } catch (err) {
+    console.warn("Rede de competências: erro ao montar a cena 3D, mantendo a imagem estática.", err);
+  }
 }
 
 function boot() {

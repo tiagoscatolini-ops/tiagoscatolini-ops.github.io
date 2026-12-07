@@ -42,9 +42,10 @@ a{color:#5FD4B9}a:hover{color:#A6EBDA}
 .sn-label--center{color:#0B0E0D;font-size:13px;font-weight:700;letter-spacing:.02em}
 .sn-label--hub{font-size:13px;font-weight:700;letter-spacing:.02em;text-shadow:0 1px 6px rgba(0,0,0,.8)}
 .sn-label--leaf{color:#A3ACA5;font-size:10.5px;text-shadow:0 1px 4px rgba(0,0,0,.9)}
-#skills-network canvas{display:block}
+#skills-network canvas{display:block;position:relative;z-index:1}
+#skills-network{aspect-ratio:16/10;max-height:620px}
 @media (max-width:760px){
-#skills-network{height:420px!important}
+#skills-network{aspect-ratio:1/1;max-height:460px}
 .sn-label--leaf{font-size:9px}
 .sn-label--hub{font-size:11px}
 }
@@ -315,7 +316,7 @@ a.sp:focus-visible{outline:2px solid #5FD4B9;outline-offset:3px}
 <div class="disp" style="font-size:21px;font-weight:600;margin-top:10px;line-height:1.3">40 competências, de ciência de dados a gestão educacional</div>
 <div style="font-size:14px;color:#A3ACA5;margin-top:8px;line-height:1.55;max-width:640px">Arraste para girar, role para aproximar. Cada cluster agrupa competências registradas ao longo da minha trajetória.</div>
 </div>
-<div id="skills-network" style="position:relative;width:100%;height:560px;touch-action:none;cursor:grab"></div>
+<div id="skills-network" style="position:relative;width:100%;touch-action:none;cursor:grab"><img src="assets/skills-network-fallback.jpg" alt="Rede de competências de Tiago Scatolini: 40 competências em 5 áreas" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block" id="sn-fallback-img"></div>
 <div style="padding:0 28px 20px"><span class="mono" style="font-size:11px;color:#7F8A83">fonte: perfil profissional · competências agrupadas em 5 áreas</span></div>
 </div>
 </section>
