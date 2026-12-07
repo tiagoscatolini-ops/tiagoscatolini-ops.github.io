@@ -42,8 +42,10 @@ a{color:#5FD4B9}a:hover{color:#A6EBDA}
 .sn-label--center{color:#0B0E0D;font-size:13px;font-weight:700;letter-spacing:.02em}
 .sn-label--hub{font-size:13px;font-weight:700;letter-spacing:.02em;text-shadow:0 1px 6px rgba(0,0,0,.8)}
 .sn-label--leaf{color:#A3ACA5;font-size:10.5px;text-shadow:0 1px 4px rgba(0,0,0,.9)}
-#skills-network canvas{display:block;position:relative;z-index:1}
+#skills-network canvas{display:block;position:relative;z-index:1;pointer-events:auto}
 #skills-network{aspect-ratio:16/10;max-height:620px}
+.sn-tab:hover{color:#ECEFEA!important}
+.sn-tab--active{color:#5FD4B9!important;border-bottom-color:#5FD4B9!important}
 @media (max-width:760px){
 #skills-network{aspect-ratio:1/1;max-height:460px}
 .sn-label--leaf{font-size:9px}
@@ -129,7 +131,7 @@ a.sp:focus-visible{outline:2px solid #5FD4B9;outline-offset:3px}
 <div style="position:absolute;inset:0;z-index:3;background:#070908;align-items:center;justify-content:center;display:{{videoDisplay}}"><video id="vh" controls playsinline preload="metadata" poster="assets/bett-talks-poster.jpg" aria-label="Trecho da fala de Tiago Scatolini no Bett Talks 2025" style="height:100%;max-width:100%;aspect-ratio:9/16;object-fit:contain;background:#000;display:block"><source src="assets/bett-talks-2025.webm" type="video/webm"><source src="assets/bett-talks-2025.mp4" type="video/mp4"></video><button type="button" onClick="{{closeVideo}}" aria-label="Fechar vídeo" style="position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:1px solid #3A4842;background:rgba(11,14,13,.85);color:#ECEFEA;font-size:20px;line-height:1;cursor:pointer">×</button></div>
 <div style="position:relative;width:100%;display:flex;justify-content:space-between;align-items:flex-end;gap:12px"><div style="background:rgba(11,14,13,.78);border-radius:10px;padding:10px 14px"><div class="mono" style="font-size:11px;color:{{slide.color}};letter-spacing:.06em">{{slide.role}}</div><div style="font-size:14px;color:#ECEFEA;margin-top:2px">{{slide.where}}</div><div class="mono" style="font-size:10px;color:#7F8A83;margin-top:2px">{{slide.credit}}</div></div><div style="display:flex;gap:6px;background:rgba(11,14,13,.78);border-radius:999px;padding:6px 8px"><sc-for list="{{slides}}" as="sl" hint-placeholder-count="4"><button type="button" aria-label="{{sl.role}}" onClick="{{sl.go}}" style="width:28px;height:28px;border:0;background:transparent;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center"><span style="{{sl.dot}}"></span></button></sc-for></div></div>
 </div>
-<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px"><div style="border:1px solid #222B27;border-radius:12px;padding:14px"><div class="disp" style="font-size:28px;font-weight:600">4</div><div style="font-size:12px;color:#A3ACA5;line-height:1.4">espécies novas com material-tipo coletado</div></div><div style="border:1px solid #222B27;border-radius:12px;padding:14px"><div class="disp" style="font-size:28px;font-weight:600">2×</div><div style="font-size:12px;color:#A3ACA5;line-height:1.4">palestrante na Bett Brasil</div></div><div style="border:1px solid #222B27;border-radius:12px;padding:14px"><div class="disp" style="font-size:20px;font-weight:600;line-height:1.4">Avaliador</div><div style="font-size:12px;color:#A3ACA5;line-height:1.4">científico do Congresso de Casos de Open Innovation</div></div></div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px"><div style="border:1px solid #222B27;border-radius:12px;padding:14px"><div class="disp" style="font-size:28px;font-weight:600">4</div><div style="font-size:12px;color:#A3ACA5;line-height:1.4">espécies novas com material-tipo coletado</div></div><div style="border:1px solid #222B27;border-radius:12px;padding:14px"><div class="disp" style="font-size:28px;font-weight:600">2×</div><div style="font-size:12px;color:#A3ACA5;line-height:1.4">palestrante na Bett Brasil</div></div><div style="border:1px solid #222B27;border-radius:12px;padding:14px"><div class="disp" style="font-size:20px;font-weight:600;line-height:1.4">Avaliador</div><div style="font-size:12px;color:#A3ACA5;line-height:1.4">científico do Congresso Latino-Americano de Casos de Open Innovation</div></div></div>
 </div>
 </div>
 </section>
@@ -310,14 +312,25 @@ a.sp:focus-visible{outline:2px solid #5FD4B9;outline-offset:3px}
 <div class="card" style="border-color:#F2B45A;background:linear-gradient(135deg,#151A16,#111614)"><div class="mono" style="font-size:11px;color:#F2B45A">PÓS-GRADUAÇÃO · DESTAQUE</div><div class="disp" style="font-size:21px;font-weight:600;margin-top:10px;line-height:1.3">Transformação Digital para multinacional automotiva</div><div style="font-size:14px;color:#A3ACA5;margin-top:8px;line-height:1.55">Coordenação da pós-graduação corporativa em Transformação Digital, formando os times da empresa.</div></div>
 </div>
 </div>
-<div style="margin-top:32px;border:1px solid #222B27;border-radius:16px;overflow:hidden;background:#0E1211">
+<div style="margin-top:32px;border:1px solid #222B27;border-radius:16px;overflow:hidden;background:#0E1211" data-static="true">
 <div style="padding:24px 28px 0">
+<div style="display:flex;gap:0;margin-bottom:16px" id="sn-tabs">
+<button type="button" class="sn-tab sn-tab--active" data-tab="skills" style="background:none;border:none;border-bottom:2px solid #5FD4B9;padding:8px 18px;cursor:pointer;font-family:inherit;font-size:13px;font-weight:600;color:#5FD4B9;letter-spacing:.04em">COMPETÊNCIAS</button>
+<button type="button" class="sn-tab" data-tab="certs" style="background:none;border:none;border-bottom:2px solid transparent;padding:8px 18px;cursor:pointer;font-family:inherit;font-size:13px;font-weight:600;color:#7F8A83;letter-spacing:.04em">LIFELONG LEARNING</button>
+</div>
+<div id="sn-panel-skills">
 <div class="mono" style="font-size:11px;color:#5FD4B9;letter-spacing:.06em">REDE DE COMPETÊNCIAS · INTERATIVO</div>
 <div class="disp" style="font-size:21px;font-weight:600;margin-top:10px;line-height:1.3">40 competências, de ciência de dados a gestão educacional</div>
 <div style="font-size:14px;color:#A3ACA5;margin-top:8px;line-height:1.55;max-width:640px">Arraste para girar, role para aproximar. Cada cluster agrupa competências registradas ao longo da minha trajetória.</div>
 </div>
-<div id="skills-network" data-static="true" style="position:relative;width:100%;touch-action:none;cursor:grab"><img src="assets/skills-network-fallback.jpg" alt="Rede de competências de Tiago Scatolini: 40 competências em 5 áreas" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block" id="sn-fallback-img"></div>
-<div style="padding:0 28px 20px"><span class="mono" style="font-size:11px;color:#7F8A83">fonte: perfil profissional · competências agrupadas em 5 áreas</span></div>
+<div id="sn-panel-certs" style="display:none">
+<div class="mono" style="font-size:11px;color:#8CB4F0;letter-spacing:.06em">MAPA DE CERTIFICAÇÕES · INTERATIVO</div>
+<div class="disp" style="font-size:21px;font-weight:600;margin-top:10px;line-height:1.3">58 certificações, de Harvard a Six Sigma</div>
+<div style="font-size:14px;color:#A3ACA5;margin-top:8px;line-height:1.55;max-width:640px">Arraste para girar, role para aproximar. Cada ramo agrupa certificações por área de conhecimento.</div>
+</div>
+</div>
+<div id="skills-network" data-static="true" data-active="skills" style="position:relative;width:100%;touch-action:none;cursor:grab"><img src="assets/skills-network-fallback.jpg" alt="Rede de competências de Tiago Scatolini: 40 competências em 5 áreas" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block" id="sn-fallback-img"></div>
+<div style="padding:0 28px 20px"><span class="mono" style="font-size:11px;color:#7F8A83" id="sn-source">fonte: perfil profissional · competências agrupadas em 5 áreas</span></div>
 </div>
 </section>
 
