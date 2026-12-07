@@ -195,7 +195,8 @@ async function initSkillsNetwork(container) {
     labelRenderer.domElement.style.top = "0";
     labelRenderer.domElement.style.left = "0";
     labelRenderer.domElement.style.zIndex = "2";
-    labelRenderer.domElement.style.pointerEvents = "none";
+    labelRenderer.domElement.style.pointerEvents = "auto";
+    labelRenderer.domElement.style.cursor = "grab";
 
     function resize() {
       const w = container.clientWidth, h = container.clientHeight;
