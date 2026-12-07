@@ -383,32 +383,5 @@ a.sp:focus-visible{outline:2px solid #5FD4B9;outline-offset:3px}
 <script src="js/runtime.js"></script>
 <script src="js/site.js"></script>
 <script type="module" src="js/skills-network.js"></script>
-<script>
-// Fix interatividade do gráfico 3D: o overlay de labels (CSS2DRenderer) fica
-// por cima do canvas com z-index:2. Se tiver pointer-events:none, o OrbitControls
-// (que escuta nele) nunca recebe clique/arraste. Este patch corrige isso.
-(function fixSkillsOverlay() {
-  function patch() {
-    var el = document.getElementById('skills-network');
-    if (!el) return;
-    var kids = el.children;
-    for (var i = 0; i < kids.length; i++) {
-      if (kids[i].tagName === 'DIV' && kids[i].style.zIndex === '2') {
-        kids[i].style.pointerEvents = 'auto';
-        kids[i].style.cursor = 'grab';
-      }
-    }
-  }
-  // Run after the 3D module boots (slight delay for async import)
-  setTimeout(patch, 3000);
-  setTimeout(patch, 6000);
-  setTimeout(patch, 10000);
-  // Also observe for when the overlay div appears
-  var el = document.getElementById('skills-network');
-  if (el && window.MutationObserver) {
-    new MutationObserver(function() { patch(); }).observe(el, {childList: true});
-  }
-})();
-</script>
 </body>
 </html>

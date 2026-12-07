@@ -188,15 +188,13 @@ async function initSkillsNetwork(container) {
     renderer.domElement.style.display = "block";
     renderer.domElement.style.position = "relative";
     renderer.domElement.style.zIndex = "1";
-    renderer.domElement.style.pointerEvents = "auto";
 
     const labelRenderer = new CSS2DRenderer();
     labelRenderer.domElement.style.position = "absolute";
     labelRenderer.domElement.style.top = "0";
     labelRenderer.domElement.style.left = "0";
     labelRenderer.domElement.style.zIndex = "2";
-    labelRenderer.domElement.style.pointerEvents = "auto";
-    labelRenderer.domElement.style.cursor = "grab";
+    labelRenderer.domElement.style.pointerEvents = "none";
 
     function resize() {
       const w = container.clientWidth, h = container.clientHeight;
@@ -207,7 +205,8 @@ async function initSkillsNetwork(container) {
       labelRenderer.setSize(w, h);
     }
 
-    const controls = new OrbitControls(camera, renderer.domElement);
+    // OrbitControls no CONTAINER (pai de tudo) — não depende de z-index nem pointer-events
+    const controls = new OrbitControls(camera, container);
     controls.target.set(0, 0, 0);
     controls.enableDamping = true;
     controls.dampingFactor = 0.08;
