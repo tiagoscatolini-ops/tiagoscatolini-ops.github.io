@@ -3,11 +3,11 @@
 
 const SKILLS_DATA = {
   clusters: [
-    { name: "Gestão & Estratégia", color: 0x5fd4b9, items: ["Coordenação de projetos","Gestão de Projetos","Gestão de custos","Otimização de processos","Gestão Lean","Insights estratégicos","Estudos de viabilidade","Gestão de desempenho","Avaliação de desempenho","Indicadores-chave de desempenho"] },
-    { name: "Dados, IA & TI", color: 0x8cb4f0, items: ["Ciência de dados","Inteligência artificial","Python","Git","GitHub","SDLC","Lógica de Programação","Qualidade de software","Metodologias ágeis (dev.)","Metodologias ágeis e em cascata","Microsoft Power BI","Microsoft Excel","JIRA","Governança de TI","Transformação digital"] },
-    { name: "Educação & Inovação", color: 0xf2b45a, items: ["Inovação curricular","Ensino híbrido","Tecnologias educacionais","Ambiente virtual","EAD","Inovação","Teaching with purpose"] },
-    { name: "Negócios & Mercado", color: 0xe0a3d6, items: ["Experiência em gestão financeira","Relatórios financeiros","ESG","Estratégia de marketing","Marketing de soluções","Análise de políticas"] },
-    { name: "Comunicação & Pessoas", color: 0xecefea, items: ["Comunicação","Negociação","Foco no cliente"] },
+    { name: "Gestão & Estratégia", color: 0x5fd4b9, items: ["Coordenação de projetos","Gestão de custos","Otimização de processos","Gestão Lean","Insights estratégicos","Estudos de viabilidade","Gestão de desempenho","Avaliação de desempenho","Indicadores-chave de desempenho","Liderança em projeto","Desenvolvimento de cenários futuros"] },
+    { name: "Dados, IA & TI", color: 0x8cb4f0, items: ["IA Generativa e Agêntica","Ciência de dados","Inteligência artificial","Python","Git","GitHub","SDLC","Lógica de Programação","Qualidade de software","Metodologias ágeis (dev.)","Metodologias ágeis e em cascata","Microsoft Power BI","Microsoft Excel","JIRA","Governança de TI","Transformação digital","Desenvolvimento de negócios digitais"] },
+    { name: "Educação & Inovação", color: 0xf2b45a, items: ["Inovação curricular","Ensino híbrido","Tecnologias educacionais","EAD","Inovação","Teaching with purpose","Edtech","Instrução em sala de aula","Planejamento de educação","Docência","Palestras"] },
+    { name: "Negócios & Mercado", color: 0xe0a3d6, items: ["Experiência em gestão financeira","Relatórios financeiros","Finanças","ESG","Estratégia de marketing","Marketing de soluções","Análise de políticas"] },
+    { name: "Comunicação & Pessoas", color: 0xecefea, items: ["Comunicação","Negociação","Foco no cliente","Pesquisa"] },
   ],
 };
 
