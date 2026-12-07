@@ -28,6 +28,16 @@ a{color:#5FD4B9}a:hover{color:#A6EBDA}
 .chip{font:inherit;font-size:13px;border-radius:999px;padding:8px 14px;cursor:pointer;min-height:36px}
 .mpt{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border:0;background:transparent;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center}
 @media (max-width:720px){.fio{padding-left:36px}.fio:before{left:7px}.node{left:-35px}}
+@media (max-width:760px){
+.site-header .wrap{min-height:56px;padding-top:10px;padding-bottom:10px;flex-wrap:nowrap}
+.site-navrow{gap:10px}
+.site-nav{flex-wrap:nowrap!important;overflow-x:auto;max-width:100%;gap:16px!important;-webkit-overflow-scrolling:touch;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);padding:4px 6px}
+.site-nav::-webkit-scrollbar{display:none}
+.site-nav a{flex:0 0 auto;white-space:nowrap}
+}
+@media (max-width:460px){
+.site-header a.disp{font-size:16px}
+}
 
 .bgfx{position:absolute;top:0;bottom:0;left:calc(min(0px,(1200px - 100vw)/2) - 96px);right:calc(min(0px,(1200px - 100vw)/2) - 32px);z-index:-1;pointer-events:none;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 3%,#000 92%,transparent);mask-image:linear-gradient(transparent,#000 3%,#000 92%,transparent)}
 .chap{isolation:isolate}
@@ -72,17 +82,19 @@ a.sp:focus-visible{outline:2px solid #5FD4B9;outline-offset:3px}
 <template id="tpl">
 <div style="width:100%;background:#0B0E0D">
 
-<header style="position:sticky;top:0;z-index:5;background:rgba(11,14,13,.92);border-bottom:1px solid #1C2421">
+<header class="site-header" style="position:sticky;top:0;z-index:5;background:rgba(11,14,13,.92);border-bottom:1px solid #1C2421">
 <div class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;min-height:68px">
-<a href="#topo" class="disp" style="color:#ECEFEA;text-decoration:none;font-weight:600;font-size:18px;letter-spacing:-.01em">Tiago Scatolini</a>
-<nav style="display:flex;flex-wrap:wrap;gap:24px;font-size:14px;align-items:center">
+<a href="#topo" class="disp" style="color:#ECEFEA;text-decoration:none;font-weight:600;font-size:18px;letter-spacing:-.01em;flex:0 0 auto">Tiago Scatolini</a>
+<div class="site-navrow" style="display:flex;align-items:center;gap:16px;flex:1 1 auto;min-width:0;justify-content:flex-end">
+<nav class="site-nav" style="display:flex;flex-wrap:wrap;gap:24px;font-size:14px;align-items:center;min-width:0">
 <a href="#mapa" style="color:#A3ACA5;text-decoration:none">Mapa</a>
 <a href="#campo" style="color:#A3ACA5;text-decoration:none">O campo</a>
 <a href="#decisao" style="color:#A3ACA5;text-decoration:none">A decisão</a>
 <a href="#sala" style="color:#A3ACA5;text-decoration:none">A sala de aula</a>
 <a href="#publicacoes" style="color:#A3ACA5;text-decoration:none">Publicações</a>
-<a href="mailto:tiagoscatolini@gmail.com" style="color:#0B0E0D;background:#5FD4B9;text-decoration:none;padding:8px 16px;border-radius:999px;font-weight:600">Contato</a>
 </nav>
+<a href="mailto:tiagoscatolini@gmail.com" style="color:#0B0E0D;background:#5FD4B9;text-decoration:none;padding:8px 16px;border-radius:999px;font-weight:600;flex:0 0 auto">Contato</a>
+</div>
 </div>
 </header>
 
