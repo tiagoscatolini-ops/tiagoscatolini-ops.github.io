@@ -207,7 +207,7 @@ async function initSkillsNetwork(container) {
       labelRenderer.setSize(w, h);
     }
 
-    const controls = new OrbitControls(camera, renderer.domElement);
+    const controls = new OrbitControls(camera, labelRenderer.domElement);
     controls.target.set(0, 0, 0);
     controls.enableDamping = true;
     controls.dampingFactor = 0.08;
