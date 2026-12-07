@@ -101,6 +101,7 @@
       const same = o.nodeType === n.nodeType && o.nodeName === n.nodeName && (o.nodeType !== 1 || (o.id || '') === (n.id || ''));
       if (!same) { parent.replaceChild(n, o); prepare(n); return; }
       if (o.nodeType === 3) { if (o.data !== n.data) o.data = n.data; return; }
+      if (o.nodeType === 1 && o.getAttribute('data-static') === 'true') return; // subtree owned by other JS (e.g. an embedded 3D widget); never diff into it
       syncAttrs(o, n);
       bindEvents(o, n.__ev);
       if (o.localName === 'video') return; // never touch a playing video's sources

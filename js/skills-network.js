@@ -1,4 +1,4 @@
-// Rede de competências — gráfico 3D interativo (three.js via CDN, ES modules nativos)
+// Rede de competências — gráfico 3D interativo (three.js self-hosted, ES modules nativos)
 // Carrega de forma progressiva: a imagem estática (já no HTML) fica visível até
 // o three.js carregar e renderizar com sucesso; se algo falhar (rede, WebGL
 // indisponível etc.), a imagem permanece e nada quebra.
@@ -68,14 +68,14 @@ async function initSkillsNetwork(container) {
 
   let THREE, OrbitControls, CSS2DRenderer, CSS2DObject;
   try {
-    const base = "https://cdn.jsdelivr.net/npm/three@0.161.0";
+    const base = new URL("./vendor/three/", import.meta.url);
     [THREE, { OrbitControls }, { CSS2DRenderer, CSS2DObject }] = await Promise.all([
-      import(/* webpackIgnore: true */ `${base}/build/three.module.js`),
-      import(/* webpackIgnore: true */ `${base}/examples/jsm/controls/OrbitControls.js`),
-      import(/* webpackIgnore: true */ `${base}/examples/jsm/renderers/CSS2DRenderer.js`),
+      import(/* webpackIgnore: true */ `${base}three.module.min.js`),
+      import(/* webpackIgnore: true */ `${base}OrbitControls.js`),
+      import(/* webpackIgnore: true */ `${base}CSS2DRenderer.js`),
     ]);
   } catch (err) {
-    console.warn("Rede de competências: não foi possível carregar three.js, mantendo a imagem estática.", err);
+    console.warn("Rede de competências: não foi possível carregar three.js (arquivos locais), mantendo a imagem estática.", err);
     return;
   }
 
