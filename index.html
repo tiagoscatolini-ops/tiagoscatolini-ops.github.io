@@ -38,6 +38,16 @@ a{color:#5FD4B9}a:hover{color:#A6EBDA}
 @media (max-width:460px){
 .site-header a.disp{font-size:16px}
 }
+.sn-label{font-family:'JetBrains Mono',ui-monospace,monospace;white-space:nowrap;pointer-events:none;user-select:none}
+.sn-label--center{color:#0B0E0D;font-size:13px;font-weight:700;letter-spacing:.02em}
+.sn-label--hub{font-size:13px;font-weight:700;letter-spacing:.02em;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+.sn-label--leaf{color:#A3ACA5;font-size:10.5px;text-shadow:0 1px 4px rgba(0,0,0,.9)}
+#skills-network canvas{display:block}
+@media (max-width:760px){
+#skills-network{height:420px!important}
+.sn-label--leaf{font-size:9px}
+.sn-label--hub{font-size:11px}
+}
 
 .bgfx{position:absolute;top:0;bottom:0;left:calc(min(0px,(1200px - 100vw)/2) - 96px);right:calc(min(0px,(1200px - 100vw)/2) - 32px);z-index:-1;pointer-events:none;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 3%,#000 92%,transparent);mask-image:linear-gradient(transparent,#000 3%,#000 92%,transparent)}
 .chap{isolation:isolate}
@@ -297,8 +307,16 @@ a.sp:focus-visible{outline:2px solid #5FD4B9;outline-offset:3px}
 <div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:16px">
 <div class="card" style="border-color:#F2B45A;background:linear-gradient(135deg,#151A16,#111614)"><div class="mono" style="font-size:11px;color:#F2B45A">PROJETO B2B · DESTAQUE</div><div class="disp" style="font-size:21px;font-weight:600;margin-top:10px;line-height:1.3">Visão computacional para a Nestlé Brasil</div><div style="font-size:14px;color:#A3ACA5;margin-top:8px;line-height:1.55">25 profissionais formados, 14 MVPs e uma solução em fábrica. TOP de Vendas ADVB-CE 2026.</div></div>
 <div class="card" style="border-color:#F2B45A;background:linear-gradient(135deg,#151A16,#111614)"><div class="mono" style="font-size:11px;color:#F2B45A">PÓS-GRADUAÇÃO · DESTAQUE</div><div class="disp" style="font-size:21px;font-weight:600;margin-top:10px;line-height:1.3">Transformação Digital para multinacional automotiva</div><div style="font-size:14px;color:#A3ACA5;margin-top:8px;line-height:1.55">Coordenação da pós-graduação corporativa em Transformação Digital, formando os times da empresa.</div></div>
-<div class="card" style="padding:0;overflow:hidden"><img src="assets/pesquisa.jpg" alt="Tela da apresentação da pesquisa sobre orquestração de IA no mercado de energia" style="width:100%;height:120px;object-fit:cover;object-position:top;display:block"><div style="padding:24px 28px 28px"><div class="mono" style="font-size:11px;color:#7F8A83">PESQUISA · DADOS E IA</div><div class="disp" style="font-size:19px;font-weight:600;margin-top:10px;line-height:1.3">Orquestração de IA no Mercado Livre de Energia brasileiro</div><div style="font-size:14px;color:#A3ACA5;margin-top:8px;line-height:1.55">Aprendizado por reforço profundo diante da volatilidade do PLD horário.</div></div></div>
 </div>
+</div>
+<div style="margin-top:32px;border:1px solid #222B27;border-radius:16px;overflow:hidden;background:#0E1211">
+<div style="padding:24px 28px 0">
+<div class="mono" style="font-size:11px;color:#5FD4B9;letter-spacing:.06em">REDE DE COMPETÊNCIAS · INTERATIVO</div>
+<div class="disp" style="font-size:21px;font-weight:600;margin-top:10px;line-height:1.3">40 competências, de ciência de dados a gestão educacional</div>
+<div style="font-size:14px;color:#A3ACA5;margin-top:8px;line-height:1.55;max-width:640px">Arraste para girar, role para aproximar. Cada cluster agrupa competências registradas ao longo da minha trajetória.</div>
+</div>
+<div id="skills-network" style="position:relative;width:100%;height:560px;touch-action:none;cursor:grab"></div>
+<div style="padding:0 28px 20px"><span class="mono" style="font-size:11px;color:#7F8A83">fonte: perfil profissional · competências agrupadas em 5 áreas</span></div>
 </div>
 </section>
 
@@ -350,5 +368,6 @@ a.sp:focus-visible{outline:2px solid #5FD4B9;outline-offset:3px}
 </template>
 <script src="js/runtime.js"></script>
 <script src="js/site.js"></script>
+<script type="module" src="js/skills-network.js"></script>
 </body>
 </html>
