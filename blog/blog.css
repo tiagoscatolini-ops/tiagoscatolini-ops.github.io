@@ -1,0 +1,30 @@
+body{margin:0;background:#0B0E0D;color:#ECEFEA;font-family:Inter,system-ui,sans-serif}
+a{color:#5FD4B9}a:hover{color:#A6EBDA}
+.wrap{max-width:1200px;margin:0 auto;padding:0 32px;box-sizing:border-box}
+.disp{font-family:'Space Grotesk',Inter,sans-serif}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+header{position:sticky;top:0;z-index:5;background:rgba(11,14,13,.92);border-bottom:1px solid #1C2421}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}
+.brand{color:#ECEFEA;text-decoration:none;font-weight:600;font-size:18px;letter-spacing:-.01em}
+.nav{display:flex;gap:20px;align-items:center;font-size:14px}
+.nav a{color:#A3ACA5;text-decoration:none}.nav a:hover{color:#ECEFEA}
+.pill{color:#0B0E0D!important;background:#5FD4B9;padding:8px 16px;border-radius:999px;font-weight:600}
+.lang{display:inline-flex;border:1px solid #2A4A42;border-radius:999px;overflow:hidden;font-family:'JetBrains Mono',monospace;font-size:12px}
+.lang a,.lang span{padding:6px 12px;text-decoration:none}
+.lang span{background:#5FD4B9;color:#0B0E0D;font-weight:600}
+.lang a{color:#5FD4B9}
+article{max-width:720px;margin:0 auto;padding:64px 32px 96px;box-sizing:border-box}
+.kicker{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#5FD4B9}
+h1{font-family:'Space Grotesk',Inter,sans-serif;font-size:40px;line-height:1.15;letter-spacing:-.02em;margin:14px 0 16px}
+.byline{color:#A3ACA5;font-size:14px;margin-bottom:40px}
+article p{font-size:18px;line-height:1.75;color:#D9DED8;margin:0 0 22px}
+.bio{font-style:italic;color:#A3ACA5;font-size:15px!important;border-top:1px solid #222B27;padding-top:22px;margin-top:36px!important}
+h2{font-family:'Space Grotesk',Inter,sans-serif;font-size:20px;margin:40px 0 16px}
+.refs p{font-size:14px;line-height:1.6;color:#A3ACA5;padding-left:28px;text-indent:-28px;margin:0 0 10px}
+.card{display:block;background:#111614;border:1px solid #222B27;border-radius:16px;padding:28px;margin:0 0 18px;text-decoration:none;color:#ECEFEA}
+.card:hover{border-color:#2A4A42}
+.card h3{font-family:'Space Grotesk',Inter,sans-serif;font-size:22px;margin:8px 0 10px;color:#ECEFEA}
+.card p{font-size:16px!important;color:#A3ACA5!important;margin:0 0 14px!important}
+.links a{font-family:'JetBrains Mono',monospace;font-size:13px;margin-right:16px}
+footer{border-top:1px solid #1C2421;color:#6F7A73;font-size:13px;padding:28px 0}
+@media (max-width:640px){h1{font-size:30px}article{padding:40px 20px 72px}article p{font-size:17px}.nav .hide-sm{display:none}}
