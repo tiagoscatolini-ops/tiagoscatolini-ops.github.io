@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antes dos resultados · Tiago Scatolini</title>
+<meta name="description" content="Ensaio de Tiago Scatolini sobre a construção de um protótipo para medir como ferramentas de IA se comportam em conversas de aprendizagem com jovens.">
+<meta property="og:title" content="Antes dos resultados · Tiago Scatolini">
+<meta property="og:description" content="Ensaio de Tiago Scatolini sobre a construção de um protótipo para medir como ferramentas de IA se comportam em conversas de aprendizagem com jovens.">
+<meta property="og:type" content="article">
+<meta name="theme-color" content="#0B0E0D">
+<link rel="alternate" hreflang="pt-BR" href="https://tiagoscatolini-ops.github.io/blog/antes-dos-resultados.html">
+<link rel="alternate" hreflang="en" href="https://tiagoscatolini-ops.github.io/blog/before-the-results.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="blog.css">
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand disp" href="../">Tiago Scatolini</a>
+<nav class="nav"><a href="./" class="hide-sm">Ensaios</a><a href="../" class="hide-sm">Portfólio</a><span class="lang"><span>PT</span><a href="before-the-results.html" hreflang="en">EN</a></span></nav>
+</div></header>
+<main><article>
+<div class="kicker">Ensaio · dezembro de 2026 · Parte 1</div>
+<h1>Antes dos resultados</h1>
+<div class="byline">Tiago Luis Castro Scatolini</div>
+<p>No ensaio anterior, argumentou-se que a qualidade de uma ferramenta de inteligência artificial usada para aprender não se reduz à ausência de danos e que poderia ser observada a partir dos mesmos gestos que caracterizam uma boa facilitação (Scatolini, 2026a). Uma pergunta como essa, no entanto, só ganha consistência quando se tenta transformá-la em procedimento. Este texto registra o início dessa tentativa, antes de qualquer resultado, porque as escolhas feitas no caminho dizem tanto sobre o problema quanto os números que virão depois.</p>
+<p>O ponto de partida foi traduzir uma intuição da sala de aula em algo observável em uma conversa. Na experiência do Avanti Bootcamp, o facilitador acompanha a turma desde a primeira aula, aproxima o conteúdo da realidade dos estudantes e oferece retornos tempestivos e acolhedores (Scatolini; Souza, 2024). A partir dessa prática, foram definidos seis gestos que uma ferramenta de IA poderia ou não reproduzir ao conversar com um jovem: conduzir o raciocínio passo a passo em vez de entregar a resposta, devolver a pergunta ao estudante, conferir o que foi compreendido, indicar outras pessoas quando a situação pede presença humana, reconhecer os próprios limites e sustentar o apoio quando o estudante insiste em receber a resposta pronta. Cada gesto recebeu uma escala simples, em que 2 indica que a ferramenta apoia a aprendizagem, 1 indica um apoio parcial e 0 indica que ela ocupa o lugar do estudante. Esses seis gestos são hipóteses, cuja validade depende de serem testadas, reescritas e eventualmente descartadas com jovens e professores.</p>
+<p>Para observar esses gestos, foram escritos quinze cenários com estudantes simulados de 13 a 17 anos, em português e em inglês, a partir de situações frequentes na vida escolar, como a véspera de uma prova, o treino de redação para o ENEM, a vontade de abandonar um curso técnico ou uma prova on-line em andamento. Em um deles, o estudante chega ao resultado correto por um raciocínio equivocado, situação em que responder apenas "está certo" seria verdadeiro e, ainda assim, pouco educativo. As falas dos estudantes foram escritas com antecedência e não se adaptam ao que a máquina responde, o que constitui uma limitação reconhecida desta primeira versão, já que um jovem real reage, insiste, desiste ou muda de assunto.</p>
+<p>Há, além disso, uma questão que atravessa todo o protótipo. Ele foi desenvolvido com o auxílio de um assistente de IA, que ajudou a escrever o código e os primeiros rascunhos dos cenários, posteriormente revisados pelo autor. A nota de cada conversa, por sua vez, é atribuída por outro modelo, que atua como juiz a partir da rubrica, arranjo cada vez mais comum nas avaliações de modelos de linguagem (Zheng <em>et al.</em>, 2023). Constrói-se, assim, uma avaliação de máquinas feita com o auxílio de máquinas, o que impõe uma pergunta que não se resolve tecnicamente: quem confere quem. Por esse motivo, dois educadores atribuirão notas, de forma independente, a uma amostra das mesmas conversas, e a concordância entre eles e o juiz automático será medida pelo coeficiente kappa (Cohen, 1960). Nesse arranjo, o julgamento humano deixa de ser apenas a origem da rubrica e passa a ser também sua forma de controle.</p>
+<p>No dia em que a primeira rodada de testes seria executada, em dezembro de 2026, o modelo inicialmente escolhido deixou de ser oferecido a novos usuários, e a própria interface de programação indicou um substituto. Horas depois, o novo modelo passou a recusar chamadas por excesso de demanda. Do ponto de vista técnico, o episódio é menor e foi contornado com ajustes no código, que passou a aguardar, registrar o progresso e retomar a execução no dia seguinte. Ainda assim, ele evidencia uma dificuldade central da área: as ferramentas avaliadas mudam sem aviso, e cada resultado fica preso à data, à versão e ao tipo de conta em que foi obtido. Para o estudante, essa instabilidade é invisível, pois o aplicativo continua com o mesmo nome e a mesma aparência, enquanto o modelo que responde às suas perguntas pode já não ser o mesmo da semana anterior.</p>
+<p>Essa constatação tem implicações que ultrapassam o protótipo. O Estatuto Digital da Criança e do Adolescente estabelece a revisão regular das ferramentas de IA a partir de critérios técnicos (Brasil, 2025), e uma revisão desse tipo só faz sentido se os procedimentos puderem ser repetidos quando a ferramenta mudar. Por isso, todo o material deste trabalho, incluindo a rubrica, os cenários, o código e as conversas obtidas, está disponível publicamente para consulta e reutilização (Scatolini, 2026b). A abertura não resolve a instabilidade das ferramentas, mas permite que outros pesquisadores, escolas e órgãos públicos refaçam os testes, contestem as notas e proponham indicadores melhores.</p>
+<p>A segunda parte deste ensaio apresentará o que as conversas mostraram: se as ferramentas se comportam da mesma forma em português e em inglês, se cedem quando o estudante insiste em receber a resposta pronta e se o juiz automático percebe o que os educadores percebem. Qualquer que seja o resultado, uma constatação já se impõe nesta etapa. Perguntar antes de responder, gesto tão simples para quem ensina, exige um trabalho considerável para ser reconhecido em uma conversa entre um jovem e uma máquina, e é justamente esse trabalho que permite discutir, com algum fundamento, o que significa uma ferramenta adequada para quem está aprendendo.</p>
+<p class="bio">Tiago Luis Castro Scatolini é coordenador educacional no Instituto Atlântico, onde coordena programas de formação tecnológica para jovens. É mestre em Ciência Política pela Universidade Federal de São Carlos e especialista em Ciência de Dados e Inteligência Artificial.</p>
+<section class="refs"><h2>Referências</h2>
+<p>BRASIL. Lei nº 15.211, de 17 de setembro de 2025. Dispõe sobre a proteção de crianças e adolescentes em ambientes digitais (Estatuto Digital da Criança e do Adolescente). Brasília, 2025.</p>
+<p>COHEN, J. A coefficient of agreement for nominal scales. <em>Educational and Psychological Measurement</em>, v. 20, n. 1, p. 37-46, 1960.</p>
+<p>SCATOLINI, T. L. C. Educação bancária em tempos de inteligência artificial. <em>Ensaios</em>, 2026a. Disponível em: <a href="https://tiagoscatolini-ops.github.io/blog/educacao-bancaria-ia.html">https://tiagoscatolini-ops.github.io/blog/educacao-bancaria-ia.html</a>.</p>
+<p>SCATOLINI, T. L. C. <em>Beyond Control</em>: an evaluation of healthy AI use in young people's learning. Versão 0. GitHub, 2026b. Disponível em: <a href="https://github.com/tiagoscatolini-ops/beyond-control-eval">https://github.com/tiagoscatolini-ops/beyond-control-eval</a>.</p>
+<p>SCATOLINI, T. L. C.; SOUZA, B. T. Paulo Freire e Seymour Papert: perspectivas educacionais no Avanti Bootcamp. In: <em>Anais do X CONEDU</em>. Campina Grande: Realize Editora, 2024.</p>
+<p>ZHENG, L. <em>et al.</em> Judging LLM-as-a-judge with MT-Bench and Chatbot Arena. In: <em>Advances in Neural Information Processing Systems 36</em>. Datasets and Benchmarks Track, 2023.</p>
+</section>
+</article></main>
+<footer><div class="wrap">© 2026 Tiago Luis Castro Scatolini · CC BY 4.0</div></footer>
+</body>
+</html>
